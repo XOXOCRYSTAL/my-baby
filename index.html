@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Letter for my baby</title>
+  <link rel="stylesheet" href="./style.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    :root {
+      --primary: #fff;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: #05353d;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .container {
+      position: relative;
+      height: 100vh;
+      width: 100vw;
+      display: grid;
+      place-items: center;
+    }
+
+    .envelope-wrapper,
+    .envelope {
+      overflow: visible;
+      position: relative;
+    }
+
+    .photo-placeholder img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      object-fit: contain;
+      margin-bottom: 15px;
+      border-radius: 10px;
+    }
+
+    .letter {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 480px;
+      height: 620px;
+      max-height: 600px;
+      background: var(--primary, #fff);
+      text-align: center;
+      transition: all 1s ease-in-out;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+      padding: 30px 25px;
+      opacity: 0;
+      z-index: 1;
+      overflow-y: auto;
+      border-radius: 12px;
+    }
+
+    .envelope-wrapper.flap .letter {
+      transform: translate(-50%, -130px);
+      opacity: 1;
+      z-index: 3;
+      transition-delay: 0.5s;
+    }
+
+    .envelope > .letter > .text {
+      font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+      color: #444;
+      text-align: left;
+      font-size: 20px;
+      line-height: 1.8;
+    }
+
+    .extra-photo {
+      position: absolute;
+      width: 90px;
+      height: 90px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+      object-fit: cover;
+      z-index: 1;
+      transition: transform 0.3s ease;
+    }
+
+    .extra-photo:hover {
+      transform: scale(1.05) rotate(4deg);
+    }
+
+    .extra-photo.one {
+      top: 30px;
+      left: 42%;
+      transform: rotate(-6deg);
+    }
+
+    .extra-photo.two {
+      bottom: 40px;
+      right: 42%;
+      transform: rotate(5deg);
+    }
+
+    .extra-photo.three {
+      top: 60px;
+      right: 36%;
+      transform: rotate(-3deg);
+    }
+
+    .extra-photo.four {
+      bottom: 60px;
+      left: 38%;
+      transform: rotate(4deg);
+    }
+
+    .extra-photo.five {
+      top: 180px;
+      left: 30%;
+      transform: rotate(-4deg);
+    }
+
+    .ribbon {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: linear-gradient(to right, gold, goldenrod);
+      color: white;
+      height: 40px;
+      width: 220px;
+      line-height: 40px;
+      text-align: center;
+      font-weight: bold;
+      font-family: 'Georgia', serif;
+      font-size: 16px;
+      border-radius: 4px;
+      z-index: 4;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+    }
+
+    .ribbon::before,
+    .ribbon::after {
+      content: '';
+      position: absolute;
+      top: 100%;
+      border: 10px solid transparent;
+      border-top-color: goldenrod;
+    }
+
+    .ribbon::before {
+      left: 0;
+    }
+
+    .ribbon::after {
+      right: 0;
+    }
+
+    @media (max-width: 600px) {
+      .letter {
+        width: 90vw;
+        height: auto;
+        max-height: 80vh;
+      }
+
+      .extra-photo {
+        width: 60px;
+        height: 60px;
+      }
+
+      .ribbon {
+        width: 180px;
+        font-size: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <img class="extra-photo one" src="images/photo1.jpg" alt="Memory 1">
+    <img class="extra-photo two" src="images/photo2.jpg" alt="Memory 2">
+    <img class="extra-photo three" src="images/photo3.jpg" alt="Memory 3">
+    <img class="extra-photo four" src="images/photo4.jpg" alt="Memory 4">
+    <img class="extra-photo five" src="images/photo5.jpg" alt="Memory 5">
+
+    <div class="envelope-wrapper">
+      <div class="envelope">
+        <div class="ribbon">For My Baby 💛</div>
+        <div class="letter">
+          <div class="text">
+            <div class="photo-placeholder">
+              <img src="images/baby.jpg" alt="Placeholder ng Larawan">
+            </div>
+            <strong>My love.</strong>
+            <p>
+              Hi, baby ko.<br><br>
+              Always remember that I love you so much. I know our relationship has been a little bumpy because of me, but I promise to make it up to you, okay? I’ll do my best to become a much better person for myself, for you, and for our relationship.<br>
+              I’m proud of you, baby. I'm always here cheering by your side at laging naka suporta sayo. I love you baby ko.<br>
+              -Your baby
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const envelope = document.querySelector('.envelope-wrapper');
+    envelope.addEventListener('click', () => {
+      envelope.classList.toggle('flap');
+    });
+  </script>
+</body>
+</html>
